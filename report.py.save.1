@@ -1,0 +1,22 @@
+#!/usr/bin/env pyth
+OUT_IMG_MEM = os.path.join(LOG_DIR, "mem.png")
+
+if not os.path.exists(CSV):
+    print("No metrics csv found at", CSV)
+    sys.exit(1)
+
+# CSV HAS NO HEADER → define headers manually
+column_names = [
+    "timestamp",
+    "cpu_percent",
+    "mem_percent",
+    "disk_percent",
+    "net_interface",
+    "net_rx",
+    "net_tx"
+]
+
+df = pd.read_csv(
+    CSV, 
+    parse_dates=["timestamp"], 
+    date_parser=lambda x: pd.to_datetime(x, format="%Y-%m-%d %H:%M:%S", errors="coer

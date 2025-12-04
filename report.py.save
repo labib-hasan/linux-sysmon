@@ -1,0 +1,58 @@
+"""
+/opt/sysmon/report.py
+Generate simple HTML + PNG graphs from METRICS_CSV
+"""
+import os
+import sys
+import pandas as pd
+import matplotlib.pyplot as plt
+from datetime import datetime
+
+# Config: ensure these match config.cfg or pass path
+LOG_DIR = "/var/log/sysmon"
+CSV = os.path.join(LOG_DIR, "metrics.csv")
+OUT_HTML = os.path.join(LOG_DIR, "report.html")
+OUT_IMG_CPU = os.path.join(LOG_DIR, "cpu.png")
+OUT_IMG_MEM = os.path.join(LOG_DIR, "mem.png")
+
+if not os.path.exists(CSV):
+    print("No metrics csv found at", CSV)
+    sys.exit(1)
+
+df = pd.read_csv(CSV, parse_dates=["timestamp"])
+df.set_index("timestamp", inplace=True)
+
+# CPU plot
+plt.figure(figsize=(10,4))
+plt.plot(df.index, df["cpu_percent"], linewidth=1)
+plt.title("CPU Usage (%)")
+plt.ylabel("CPU %")
+plt.tight_layout()
+plt.savefig(OUT_IMG_CPU)
+plt.close()
+
+# Memory plot
+plt.figure(figsize=(10,4))
+plt.plot(df.index, df["mem_percent"], linewidth=1)
+plt.title("Memory Used (%)")
+plt.ylabel("Mem %")
+plt.tight_layout()
+plt.savefig(OUT_IMG_MEM)
+plt.close()
+
+# Simple HTML
+html = f"""
+<html><head><meta charset="utf-8"><title>Sysmon Report</title></head><body>
+<h1>Sysmon Report - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</h1>
+<h2>CPU Usage</h2>
+<img src="{os.path.basename(OUT_IMG_CPU)}" alt="cpu" style="max-width:100%">
+<h2>Memory Usage</h2>
+<img src="{os.path.basename(OUT_IMG_MEM)}" alt="mem" style="max-width:100%">
+</body></html>
+"""
+# Write HTML and copy images path to same folder
+with open(OUT_HTML, "w") as f:
+    f.write(html)
+
+print("Report written to", OUT_HTML)
+
