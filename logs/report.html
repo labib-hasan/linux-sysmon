@@ -1,0 +1,58 @@
+
+<html>
+<head>
+<title>System Monitoring Report</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+h2 { color: #333; }
+table, th, td { border: 1px solid #444; border-collapse: collapse; padding: 8px; }
+th { background: #ddd; }
+.alert-box {
+    border: 2px solid orange;
+    padding: 10px;
+    background: #fff3cd;
+}
+.critical-box {
+    border: 2px solid red;
+    padding: 10px;
+    background: #f8d7da;
+}
+img {
+    border: 2px solid #444;
+    margin-bottom: 20px;
+}
+pre {
+    background: #eee; padding: 10px; border: 1px solid #ccc;
+}
+</style>
+</head>
+<body>
+
+<h1>System Monitoring Report</h1>
+<p>Generated: 2025-12-17 21:01:04.837253</p>
+
+<h2>Alerts</h2>
+<div class='critical-box'>CRITICAL – CPU Usage: 100.0%</div>
+<h2>Latest System Percentages</h2>
+<table>
+<tr><th>Resource</th><th>Usage</th></tr>
+<tr><td>CPU</td><td>100.0%</td></tr>
+<tr><td>Memory</td><td>38.6%</td></tr>
+<tr><td>Disk</td><td>0%</td></tr>
+<tr><td>Network RX</td><td>0.1 Mbps</td></tr>
+<tr><td>Network TX</td><td>0.04 Mbps</td></tr>
+<tr><td>Packet Loss</td><td>0.0%</td></tr>
+</table>
+<h2>Top CPU Processes</h2><pre>1957 gnome-shell      8.3
+   1777 Xorg             2.4
+   6175 nautilus         0.2
+   3014 gnome-terminal-  0.2
+   2140 vmtoolsd         0.1</pre>
+<h2>CPU Usage</h2><img src="cpu.png">
+<h2>Memory Usage</h2><img src="mem.png">
+<h2>Network Usage</h2><img src="net.png">
+<h2>Disk Usage</h2><img src="disk.png">
+<h2>Packet Loss (%)</h2><img src="packet.png">
+
+</body>
+</html>
